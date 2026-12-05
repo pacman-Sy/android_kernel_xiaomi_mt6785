@@ -212,6 +212,12 @@ config CHARGER_SGM41511
 	  and config MTK_SWCHR_SUPPORT
 	  Set to Yes if SGM41511 is used.
 
+config SMB1351_USB_CHARGER
+	bool "SMB1351 secondary charger"
+	help
+	  Say Y here to enable the SMB1351 parallel/secondary charger
+	  used as the second charging path on dual-charger designs.
+
 config LOAD_SWITCH_RT9750
 	bool "Load Switch Driver for Richtek RT9750"
 	depends on MTK_CHARGER

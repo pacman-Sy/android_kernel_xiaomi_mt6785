@@ -36,6 +36,17 @@ struct LCM_DRIVER *lcm_driver_list[] = {
 #if defined(NT36672AH_HDP_DSI_VDO_TCL_CSOT)
 	&nt36672ah_hdp_dsi_vdo_tcl_csot_lcm_drv,
 #endif
+/*
+ * begonia (Redmi Note 8 Pro) ships three NT36672A panel suppliers
+ * (tianma / csot / ebbg). All three share the NT36672A DSI init on the
+ * 4.19 tree, so the tree registers one driver three times so the LK
+ * lcm_type index (0/1/2) resolves to a valid entry regardless of SKU.
+ */
+#if defined(BEGONIA_FHD_NT36672A_DSI_VDO)
+	&tianma_fhd_nt36672a_dsi_vdo_lcm_drv,
+	&tianma_fhd_nt36672a_dsi_vdo_lcm_drv,
+	&tianma_fhd_nt36672a_dsi_vdo_lcm_drv,
+#endif
 #if defined(ES6311_ANX6585_ZIGZAG_WXGA)
 	&es6311_anx6585_zigzag_wxga_lcm_drv,
 #endif
