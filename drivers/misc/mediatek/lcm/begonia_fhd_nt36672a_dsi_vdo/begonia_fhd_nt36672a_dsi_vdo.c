@@ -666,21 +666,43 @@ static void *lcm_switch_mode(int mode)
 }
 
 
+/*
+ * begonia ships three panel suppliers (tianma / csot NT36672A, ebbg FT8719).
+ * LK selects one by lcm_type index, and the display feature service in
+ * /vendor looks up <panel name>_mi.xml using the name exposed through
+ * /sys/.../panel_info, so every list entry must carry its real panel name.
+ * The NT36672A initialisation below is shared by tianma and csot; ebbg is
+ * an FT8719 and still runs it as a placeholder until a dedicated driver is
+ * ported.
+ */
+#define BEGONIA_NT36672A_OPS						\
+	.set_util_funcs = lcm_set_util_funcs,				\
+	.get_params = lcm_get_params,					\
+	.init = lcm_init,						\
+	.suspend = lcm_suspend,						\
+	.resume = lcm_resume,						\
+	.compare_id = lcm_compare_id,					\
+	.init_power = lcm_init_power,					\
+	.resume_power = lcm_resume_power,				\
+	.suspend_power = lcm_suspend_power,				\
+	.esd_check = lcm_esd_check,					\
+	.set_backlight = lcm_setbacklight,				\
+	.set_backlight_cmdq = lcm_setbacklight_cmdq,			\
+	.ata_check = lcm_ata_check,					\
+	.update = lcm_update,						\
+	.switch_mode = lcm_switch_mode
+
 struct LCM_DRIVER tianma_fhd_nt36672a_dsi_vdo_lcm_drv = {
 	.name = "tianma_fhd_nt36672a_dsi_vdo_lcm_drv",
-	.set_util_funcs = lcm_set_util_funcs,
-	.get_params = lcm_get_params,
-	.init = lcm_init,
-	.suspend = lcm_suspend,
-	.resume = lcm_resume,
-	.compare_id = lcm_compare_id,
-	.init_power = lcm_init_power,
-	.resume_power = lcm_resume_power,
-	.suspend_power = lcm_suspend_power,
-	.esd_check = lcm_esd_check,
-	.set_backlight = lcm_setbacklight,
-	.set_backlight_cmdq = lcm_setbacklight_cmdq,
-	.ata_check = lcm_ata_check,
-	.update = lcm_update,
-	.switch_mode = lcm_switch_mode,
+	BEGONIA_NT36672A_OPS,
+};
+
+struct LCM_DRIVER csot_fhd_nt36672a_dsi_vdo_lcm_drv = {
+	.name = "csot_fhd_nt36672a_dsi_vdo_lcm_drv",
+	BEGONIA_NT36672A_OPS,
+};
+
+struct LCM_DRIVER ebbg_fhd_ft8719_dsi_vdo_lcm_drv = {
+	.name = "ebbg_fhd_ft8719_dsi_vdo_lcm_drv",
+	BEGONIA_NT36672A_OPS,
 };

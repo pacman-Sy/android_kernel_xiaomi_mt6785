@@ -44,8 +44,8 @@ struct LCM_DRIVER *lcm_driver_list[] = {
  */
 #if defined(BEGONIA_FHD_NT36672A_DSI_VDO)
 	&tianma_fhd_nt36672a_dsi_vdo_lcm_drv,
-	&tianma_fhd_nt36672a_dsi_vdo_lcm_drv,
-	&tianma_fhd_nt36672a_dsi_vdo_lcm_drv,
+	&csot_fhd_nt36672a_dsi_vdo_lcm_drv,
+	&ebbg_fhd_ft8719_dsi_vdo_lcm_drv,
 #endif
 #if defined(ES6311_ANX6585_ZIGZAG_WXGA)
 	&es6311_anx6585_zigzag_wxga_lcm_drv,
