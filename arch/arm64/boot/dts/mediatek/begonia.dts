@@ -56,8 +56,8 @@
 /* charger start */
 &lk_charger {
 	/* charging current */
-	ac_charger_current = <1000000>;
-	non_std_ac_charger_current = <1000000>;
+	ac_charger_current = <1800000>;
+	non_std_ac_charger_current = <1800000>;
 
 	/* battery temperature protection */
 	temp_t4_threshold = <60>;
@@ -71,15 +71,15 @@
 	set_cap_delay = <10>;
 	enable_sw_jeita;
 	ac_charger_input_current = <2000000>;
-	chg1_ta_ac_charger_input_current = <1300000>;
-	chg2_ta_ac_charger_input_current = <1400000>;
-	chg1_ta_ac_charger_current = <1700000>;
-	chg2_ta_ac_charger_current = <1800000>;
+	chg1_ta_ac_charger_input_current = <1350000>;
+	chg2_ta_ac_charger_input_current = <1450000>;
+	chg1_ta_ac_charger_current = <1350000>;
+	chg2_ta_ac_charger_current = <1450000>;
 	parallel_vbus;
 	pd_vbus_upper_bound = <9000000>;
-	non_std_ac_charger_current = <1000000>;
-	pe40_dual_charger_chg1_current = <1700000>;
-	pe40_dual_charger_chg2_current = <1800000>;
+	non_std_ac_charger_current = <1800000>;
+	pe40_dual_charger_chg1_current = <1350000>;
+	pe40_dual_charger_chg2_current = <1450000>;
 
 	/* sw jeita */
 	jeita_temp_above_t4_cv = <4090000>;
@@ -111,14 +111,6 @@
 		= <1800000 1800000 1800000 1800000 1800000 1800000 1800000
 		1800000 1800000 1800000 1800000 1800000 1600000 1400000
 		1200000 1000000>;
-	qcom,thermal-mitigation-qc3
-		= <2700000 2570000 2400000 2270000 2120000 1965000 1820000
-		1650000 1500000 1375000 1225000 1100000 975000 825000
-		675000 475000>;
-	qcom,thermal-mitigation-qc2
-		= <1625000 1625000 1625000 1625000 1625000 1525000 1425000
-		1325000 1225000 1125000 1025500 925000 825000 725000
-		625000 525000>;
 	qcom,thermal-mitigation-pd-base
 		= <3000000 2800000 2600000 2400000 2200000 2000000 1800000
 		1600000 1600000 1400000 1200000 1100000 1000000 900000
@@ -140,7 +132,7 @@
 		mi,connect_therm = <&pio 127 0x0>;
 
 		charger_name = "secondary_chg";
-		ichg = <1800000>; /* uA */
+		ichg = <1350000>; /* uA */
 		mivr = <4500000>; /* uV */
 		cv = <4396000>; /* uV */
 		ieoc = <200000>; /* uA */
