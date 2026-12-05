@@ -30,6 +30,10 @@ jobs:
             clang-14 lld-14 llvm-14 \
             gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
             gcc-arm-linux-gnueabi cpio kmod
+          # the arm64 vdso sub-make calls the unversioned llvm tools
+          for t in nm objcopy objdump strip ar; do
+            sudo ln -sf "/usr/bin/llvm-$t-14" "/usr/bin/llvm-$t"
+          done
           clang-14 --version
 
       - name: Configure

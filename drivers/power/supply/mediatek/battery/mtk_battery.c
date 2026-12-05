@@ -1158,8 +1158,10 @@ static int battery_prop_is_writeable(struct power_supply *psy,
 			enum power_supply_property psp)
 {
 	switch (psp) {
+#if defined(CONFIG_TARGET_PROJECT_K7B)
 	case POWER_SUPPLY_PROP_SET_TEMP_ENABLE:
 	case POWER_SUPPLY_PROP_SET_TEMP_NUM:
+#endif
 	case POWER_SUPPLY_PROP_INPUT_SUSPEND:
 	case POWER_SUPPLY_PROP_CHARGING_ENABLED:
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT:
