@@ -151,7 +151,7 @@ static const struct attribute_group gf_debug_attr_group = {
 };
 
 #ifndef CONFIG_SPI_MT65XX
-const struct mt_chip_conf spi_ctrdata = {
+static const struct mt_chip_conf spi_ctrdata = {
 	.setuptime = 10,
 	.holdtime = 10,
 	.high_time = 50, /* 1MHz */

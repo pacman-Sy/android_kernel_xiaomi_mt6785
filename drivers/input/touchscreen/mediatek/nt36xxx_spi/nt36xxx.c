@@ -136,7 +136,7 @@ const uint16_t gesture_key_array[] = {
 #endif
 
 #ifdef CONFIG_MTK_SPI
-const struct mt_chip_conf spi_ctrdata = {
+static const struct mt_chip_conf spi_ctrdata = {
 	.setuptime = 25,
 	.holdtime = 25,
 	.high_time = 5,	/* 10MHz (SPI_SPEED=100M / (high_time+low_time(10ns)))*/
@@ -159,7 +159,7 @@ const struct mt_chip_conf spi_ctrdata = {
 #endif
 
 #ifdef CONFIG_SPI_MT65XX
-const struct mtk_chip_config spi_ctrdata = {
+static const struct mtk_chip_config spi_ctrdata = {
 	//.cs_setuptime = 35,
 	.rx_mlsb = 1,
 	.tx_mlsb = 1,

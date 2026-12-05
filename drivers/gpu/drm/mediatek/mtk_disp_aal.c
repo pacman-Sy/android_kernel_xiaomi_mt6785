@@ -59,7 +59,7 @@ static struct mtk_ddp_comp *default_comp;
 static struct mtk_ddp_comp *aal1_default_comp;
 
 //For 120Hz rotation issue
-struct timeval start, end;
+static struct timeval start, end;
 
 /* To enable debug log: */
 /* # echo aal_dbg:1 > /sys/kernel/debug/dispsys */

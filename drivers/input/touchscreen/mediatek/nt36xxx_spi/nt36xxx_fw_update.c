@@ -40,7 +40,7 @@
 extern touchscreen_usb_plugin_data_t g_touchscreen_usb_pulgin;
 #endif
 
-struct timeval start, end;
+static struct timeval start, end;
 static const struct firmware *fw_entry = NULL;
 static size_t fw_need_write_size = 0;
 static uint8_t *fwbuf = NULL;
